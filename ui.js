@@ -9,6 +9,7 @@ const mount=(id,view,content)=>{
   app.className=view;
   app.innerHTML=content;
   app.scrollTop=0;
+  window.Handwriting.reset(view==='play');
   app.querySelector('h1')?.focus({preventScroll:true});
 };
 function art(id){
@@ -42,7 +43,7 @@ function home({id,title,goal,courses,types,history,best,weak,notice}){
 function play({id,title,course,index,total,score,topic,question,board,fields}){
   mount(id,'play','<div class="frame"><header class="mast"><button onclick="goHome()">中断</button><span class="play-title">'+mark+' '+esc(title)+'</span><div class="meter">第 '+index+' 問 / '+total+' 問<progress value="'+index+'" max="'+total+'"></progress></div><b>'+score+' 点</b></header>'+
     '<div class="workspace"><section class="panel answer"><div class="answer-scroll"><div class="topic">'+esc(course)+'　·　'+esc(topic)+'</div><h1 tabindex="-1" class="question">'+question+'</h1><div id="fields">'+fields+'</div><div id="hint" aria-live="polite"></div><div id="feedback" class="feedback" aria-live="polite"></div></div><div id="message" role="alert"></div><div id="actions"><button class="secondary" onclick="hint()">ヒント</button><button class="primary" onclick="check()">判定する</button></div></section>'+
-    '<aside class="panel prompt"><div id="board">'+board+'</div><details class="memo" open><summary>考えるメモ</summary><textarea id="note" aria-label="考えるメモ" maxlength="900" placeholder="場合の数や途中の計算を書いてみよう" spellcheck="false"></textarea><small>採点には含みません。次の問題で消えます。</small></details></aside></div></div>');
+    '<aside class="panel prompt"><div id="board">'+board+'</div><details class="memo" open><summary>考えるメモ</summary><textarea id="note" aria-label="考えるメモ" maxlength="900" placeholder="ここに入力するか、右下のペンで画面に書こう" spellcheck="false"></textarea><small>採点には含みません。次の問題で消えます。</small></details></aside></div></div>');
 }
 function result({id,title,score,total,solo,review,items,miss}){
   const headline=miss===0?(solo===total?'自力で全問正解！':'全問正解！'):(!review&&score>=4?'クリア！':'解き方をふり返ろう');

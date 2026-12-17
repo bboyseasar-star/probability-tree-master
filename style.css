@@ -207,3 +207,30 @@ td:has(button){padding:1px}
 .bd-leaf.bd-action button{width:100%;padding:0;font-size:16px;border-color:#118181;color:#075e61}
 .bd-leaf.bd-action button.bd-on{color:white}
 .bd-leaf.bd-action button[data-key^="remove"]{background:#e5f7f3}
+
+#ink-layer{position:fixed;inset:0;width:100vw;height:100dvh;pointer-events:none;z-index:4}
+#ink-tools{position:fixed;z-index:9;right:max(3vw,calc(50vw - 630px));bottom:calc(var(--gap) + var(--kb,0px));display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:17px;background:white;box-shadow:0 3px 10px #233b5d12}
+#ink-tools button{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 9px;font-size:14px;border:1px solid transparent;color:var(--deep);min-width:48px}
+#ink-tools svg{height:19px;width:19px;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#ink-tools button[aria-pressed=true]{background:var(--accent);color:white}
+#ink-tools button:disabled{color:#75829a;background:#f5f7fb}
+#ink-tools button[data-tool=clear]:enabled{color:#ac3143}
+.play .prompt{margin-bottom:62px}
+.play :is(button,math-field,input,select,summary,a,[role="button"],label){position:relative;z-index:5}
+.play #actions{z-index:6}
+.play.inking,.play.inking :is(.prompt,.answer-scroll,.bd-tree-view){touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.play.inking #note{pointer-events:none}
+.play.inking #note::placeholder{color:transparent}
+@media(max-width:960px){
+ #ink-tools{right:1.5vw}
+ #ink-tools button{padding:0 6px;font-size:13px;gap:3px}
+}
+@media(max-width:740px){
+ #ink-tools{right:8px;bottom:calc(6px + env(safe-area-inset-bottom) + var(--kb,0px));max-width:calc(100vw - 16px)}
+ #ink-tools button{flex-direction:column;gap:0;padding:0 6px;font-size:12px;min-width:56px}
+ #app.play{height:calc(100dvh - 66px - env(safe-area-inset-bottom) - var(--kb,0px));scroll-padding-block:10px}
+ .play #actions{position:relative;bottom:auto}
+ .play:has(math-field:focus-within) #actions{position:sticky;bottom:0}
+ .play .prompt{margin-bottom:0}
+ .play math-field{scroll-margin-bottom:82px}
+}
